@@ -1,0 +1,4 @@
+interface:
+  display_name: "04 动作调整与肢体优化"
+  short_description: "调整关节挤压、脚底接触和布料跟随，逐帧复查复杂动作"
+  default_prompt: "请用 $blender-anime-motion 复查抬膝和跪坐时的关节、鞋底、手腕、裙摆及袖口接触。"

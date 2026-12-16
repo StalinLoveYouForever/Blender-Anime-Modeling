@@ -1,0 +1,4 @@
+interface:
+  display_name: "03 头发制作与优化"
+  short_description: "从发缝规划发流与发片分层，定位交接穿插、色差和运动碰撞"
+  default_prompt: "请用 $blender-anime-hair 检查发缝与主发束，按视角核对遮挡、高光与运动。"

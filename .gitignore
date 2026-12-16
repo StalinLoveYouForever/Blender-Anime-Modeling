@@ -1,0 +1,27 @@
+# Local build and authoring artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.blend*
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.vrm
+*.npz
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.zip
+.env
+.env.*

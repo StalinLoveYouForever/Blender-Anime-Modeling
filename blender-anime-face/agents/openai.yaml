@@ -1,0 +1,4 @@
+interface:
+  display_name: "05 面部调整与表情优化"
+  short_description: "保留原画五官，精修眼眶与面颊，校验口型、视线和混合表情"
+  default_prompt: "请用 $blender-anime-face 锁定原画五官后检查半眨眼、说话、垂眸和闭眼微笑的组合。"
