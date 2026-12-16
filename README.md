@@ -28,6 +28,7 @@
 | [loft.py](blender-anime-model/scripts/loft.py) | 从有序截面建立体块并可选写出 OBJ |
 | [fit_palm.py](blender-anime-hands/scripts/fit_palm.py) | 同侧手的局部基底、拇指根投影、掌长与尺度拟合 |
 | [hair_guide.py](blender-anime-hair/scripts/hair_guide.py) | 发束中心线前后次序、间隙和折角 |
+| [hair_islands.py](blender-anime-hair/scripts/hair_islands.py) | 在 JSON 或打开的 Blender 工程里定位彼此分离的面片，按包围盒复核遮挡 |
 | [spring_chain.py](blender-anime-hair/scripts/spring_chain.py) | 固定发根，测回摆、段长和碰撞净距 |
 | [pose_audit.py](blender-anime-motion/scripts/pose_audit.py) | 检查已采样的接触窗口、滑移、穿入与悬空 |
 | [cloth_proxy.py](blender-anime-motion/scripts/cloth_proxy.py) | 试算代理布片与胶囊碰撞，筛查异常折回 |
