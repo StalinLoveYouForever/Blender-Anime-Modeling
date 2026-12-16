@@ -9,11 +9,17 @@
 3. 在项目目录启动 Codex。CLI 或 IDE 扩展可用 `/skills` 检查列表，输入 `$` 选择技能并描述预期结果。未识别时核对目录后重启会话。[技能安装与调用说明](https://developers.openai.com/codex/skills/)
 4. 有原工程时，请提供工程副本、目标版本与验收角度。
 
+## 建模前核对
+
+保留源图。先分析神态，建立自然睁眼平视、眉唇放松的中性基准，把笑、半睁、垂眸另留作表情目标。若已有体型图和单独的服装图，先合成同一个人的正式穿着主图，从该版本补齐穿着正侧背，再画衣装、发片、配饰与手的结构细节。
+
+按[出图与对齐工作表](blender-anime-model/references/views.md)登记版本和缺项，一图多栏可复用。建模首轮同机位复量肩宽、眼线、侧深和站姿。已有工程只改局部时，复审相关层即可。各篇可独立使用，已有通用 Blender 技能时再按任务配合。
+
 ## 五类技能与调用示例
 
 | 技能 | 可以直接发给 Codex 的请求 |
 | --- | --- |
-| [生图、拆分、制作建模](blender-anime-model/SKILL.md) | `$blender-anime-model` 以我提供的主图为准，统一正侧背视图的比例，先标出可动部件与受力点，再分层建模。 |
+| [生图、拆分、制作建模](blender-anime-model/SKILL.md) | `$blender-anime-model` 先重置建模主图表情，合成正式穿着正侧背，画分件与挂点，对齐后分层建模。 |
 | [手部制作与优化](blender-anime-hands/SKILL.md) | `$blender-anime-hands` 对齐掌心与手背，量掌长及拇指根位置，检查指向切换到比耶的中间帧。 |
 | [头发制作与优化](blender-anime-hair/SKILL.md) | `$blender-anime-hair` 从发缝排出主发束，用侧后视图检查遮挡与发梢，区分纹理、法线和灯光造成的色差。 |
 | [动作调整与肢体优化](blender-anime-motion/SKILL.md) | `$blender-anime-motion` 抬膝时锁定支撑脚，用布面采样点检查衣摆的局部让位。另查弯肘、落座和起身的接触。 |
@@ -25,6 +31,7 @@
 
 | 工具 | 用途 |
 | --- | --- |
+| [reference_audit.py](blender-anime-model/scripts/reference_audit.py) | 核对中性基准、穿着视图与分件的版本和图栏，内容仍需目视检查 |
 | [loft.py](blender-anime-model/scripts/loft.py) | 从有序截面建立体块并可选写出 OBJ |
 | [fit_palm.py](blender-anime-hands/scripts/fit_palm.py) | 同侧手的局部基底、拇指根投影、掌长与尺度拟合 |
 | [hair_guide.py](blender-anime-hair/scripts/hair_guide.py) | 发束中心线前后次序、间隙和折角 |
