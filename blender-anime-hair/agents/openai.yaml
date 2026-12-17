@@ -1,4 +1,4 @@
 interface:
   display_name: "03 头发制作与优化"
-  short_description: "按现行主稿核对挑染和发流，用无遮挡头颅、极端俯仰与转头检查发际"
-  default_prompt: "请用 $blender-anime-hair 按现行重绘稿核对挑染位置与固有色，对照头颅、发际和眼部，复查侧后、极端仰视、俯视与转头。"
+  short_description: "按发流和分层描线决定修法，保留发块剪影、挑染、发际与眼耳留白"
+  default_prompt: "请用 $blender-anime-hair 按原设描线，从大发块到小发块再到碎发建立层次，自选方法保留剪影与发流，复查同角度实模及相关动作。"

@@ -1,4 +1,4 @@
 interface:
   display_name: "02 手部制作与优化"
-  short_description: "按现行设定多角度核对手型、拇指根、腕袖接触和手势过渡"
-  default_prompt: "请用 $blender-anime-hands 用现行分件稿对齐掌背与掌心，按原机位和侧面复测拇指对掌、转腕与袖口的过渡。"
+  short_description: "按掌指、虎口和接触描线选取合适修法，复核手型、转腕与手势过渡"
+  default_prompt: "请用 $blender-anime-hands 根据手势与掌指描线选择合适修法，保留自然手型，叠图检查手指接触与腕袖过渡。"

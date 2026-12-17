@@ -1,4 +1,4 @@
 interface:
   display_name: "01 生图-拆分-制作建模"
-  short_description: "按指定画风重绘主设，校准眼睛大小与开度，依同版多视图建模复验"
-  default_prompt: "请用 $blender-anime-model 依指定画风和眼部参考重绘中性主设，核对版本后补齐多角度与拆件，以现行稿建模并同机位复验。"
+  short_description: "从头模雕刻与调形到整身制作，按现行主稿和多视角成品调整造型"
+  default_prompt: "请用 $blender-anime-model 按现行主稿描线，新建时先雕头模并调形，接回身体后核对全身观感和肤色一致性，再验还原与技术表现。"

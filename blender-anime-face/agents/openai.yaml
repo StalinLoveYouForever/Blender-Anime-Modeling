@@ -1,4 +1,4 @@
 interface:
   display_name: "05 面部调整与表情优化"
-  short_description: "核对现行稿的眼睛大小和自然开度，多角度复验眼睑、侧脸和表情回零"
-  default_prompt: "请用 $blender-anime-face 按指定眼部参考校准双眼大小和开度，核对各视角与灰模，把眯眼笑单列预设并检查回零。"
+  short_description: "用头模预览调整神态和侧影，按眼、脸、口耳描线复核表情与回零"
+  default_prompt: "请用 $blender-anime-face 先在头模上调整自然睁眼的神态和多角度轮廓，复看带发成品，再描线核对五官并验证表情回零。"
