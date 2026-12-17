@@ -1,4 +1,4 @@
 interface:
   display_name: "03 头发制作与优化"
-  short_description: "定位发束截面翻转、挑染接缝、高光扭曲与仰视遮挡，复查摆动"
-  default_prompt: "请用 $blender-anime-hair 追踪同一束发根到发梢，复查挑染、高光、内壳及俯仰遮挡，分别报告几何和视觉结果。"
+  short_description: "按现行主稿核对挑染和发流，用无遮挡头颅、极端俯仰与转头检查发际"
+  default_prompt: "请用 $blender-anime-hair 按现行重绘稿核对挑染位置与固有色，对照头颅、发际和眼部，复查侧后、极端仰视、俯视与转头。"

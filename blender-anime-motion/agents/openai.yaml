@@ -1,4 +1,4 @@
 interface:
   display_name: "04 动作调整与肢体优化"
-  short_description: "定位关节与衣物在过渡帧的变形和接触问题，复核原生工程和离线回放"
-  default_prompt: "请用 $blender-anime-motion 对照身体和衣物，检查屈伸、转腕及下摆接触的最差中间帧，在导出后复测。"
+  short_description: "沿用同版设定与中性初始姿势，复查衣物和关节过渡的多角度回放"
+  default_prompt: "请用 $blender-anime-motion 按现行设定复测关节和衣物接触，在原机位和侧后回放动作，检查清空表情后的初始姿势。"

@@ -1,4 +1,4 @@
 interface:
   display_name: "05 面部调整与表情优化"
-  short_description: "分开检查眼面、眼睑和配件遮挡，核对下颌轮廓、肤色接缝与表情回零"
-  default_prompt: "请用 $blender-anime-face 对照眼球灰模与完整造型，验证睑缘包覆、眼镜、侧脸及眨眼转说话后的回零。"
+  short_description: "核对现行稿的眼睛大小和自然开度，多角度复验眼睑、侧脸和表情回零"
+  default_prompt: "请用 $blender-anime-face 按指定眼部参考校准双眼大小和开度，核对各视角与灰模，把眯眼笑单列预设并检查回零。"

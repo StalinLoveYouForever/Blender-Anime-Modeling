@@ -31,6 +31,24 @@ def example():
                             "wear.back": "inferred"})
 
 
+def design_example():
+    data = example()
+    data["design"] = {
+        "rev": "D2", "mode": "redraw", "style": "S1",
+        "master": "wear.png#front", "master_origin": "derived", "current": False,
+        "eye_reference": "E1", "required_angles": ["oblique", "low", "high"]
+    }
+    for row in data["views"].values():
+        row["design_rev"] = "D2"
+    data["views"]["face"]["checks"].update(eye_size=False, eye_opening=False)
+    data["provenance"]["wear.front"] = "derived"
+    data["angles"] = {
+        name: {"ref": "angles.png#"+name, "design_rev": "D2", "origin": "inferred"}
+        for name in data["design"]["required_angles"]
+    }
+    return data
+
+
 def signature(root, name, cache):
     path = Path(name)
     if path.is_absolute() or path.drive or path.root or ".." in path.parts:
@@ -74,10 +92,60 @@ def audit(data, root):
         return (a in keys and b in keys and keys[a][0] == keys[b][0] and
                 (not keys[a][1] or not keys[b][1] or keys[a][1] == keys[b][1]))
 
+    def register(key, ref):
+        if not isinstance(ref, str) or not ref.strip():
+            problem(key, "missing")
+            return False
+        file, sep, panel = ref.partition("#")
+        if not file.strip() or (sep and not panel.strip()):
+            problem(key, "invalid_reference")
+            return False
+        # Only the built-in demo uses fictitious files.
+        sig = signature(root, file.strip(), cache) if root is not None else file.strip()
+        if not sig:
+            problem(key, "unavailable_image")
+            return False
+        keys[key] = (sig, panel.strip().casefold())
+        return True
+
+    def label(key, origin):
+        if origin == "inferred":
+            inferred.append(key)
+        elif origin == "mesh":
+            problem(key, "mesh_reused_as_design")
+        elif origin not in ("original", "derived"):
+            problem(key, "invalid_provenance")
+
+    tracked = "design" in data
+    design = mapping(data.get("design", {}))
+    rev_id = design.get("rev")
+    if tracked:
+        for field in ("rev", "eye_reference"):
+            value = design.get(field)
+            if not isinstance(value, str) or not value.strip():
+                problem("design."+field, "missing")
+        if design.get("current") is not True:
+            problem("design.current", "master_not_current")
+        mode, style = design.get("mode"), design.get("style")
+        if mode not in ("redraw", "provided", "existing"):
+            problem("design.mode", "unknown_design_mode")
+        if mode == "redraw" and (not isinstance(style, str) or not style.strip()):
+            problem("design.style", "missing_style")
+        if mode == "existing" and style not in ("", None):
+            problem("design.mode", "style_requires_redraw_or_provided_master")
+        origin = design.get("master_origin")
+        if origin not in ("original", "derived") or (mode == "redraw" and origin != "derived"):
+            problem("design.master_origin", "invalid_master_origin")
+        register("design.master", design.get("master"))
+
     for group, fields in SLOTS.items():
         if group == "gear" and "gear" in versions and versions[group] is None:
             continue
         row = mapping(views.get(group, {}))
+        if tracked and row.get("design_rev") != rev_id:
+            problem(group+".design_rev", "design_version_mismatch")
+        if not tracked and "design_rev" in row:
+            problem(group+".design_rev", "missing_design")
         rev = versions.get(group)
         if not isinstance(rev, str) or not rev.strip() or row.get("rev") != rev:
             problem(group+".rev", "version_missing_or_stale")
@@ -87,7 +155,7 @@ def audit(data, root):
             elif row.get("state") != "neutral":
                 problem("face.state", "source_expression_unknown")
             checked = mapping(row.get("checks", {}))
-            for check in CHECKS:
+            for check in CHECKS + (("eye_size", "eye_opening") if tracked else ()):
                 if checked.get(check) is not True:
                     problem("face."+check, "neutral_unverified")
         if group == "wear" and row.get("face_rev") != versions.get("face"):
@@ -95,28 +163,14 @@ def audit(data, root):
         for field in fields:
             key = group+"."+field
             expected.add(key)
-            ref = row.get(field)
-            if not isinstance(ref, str) or not ref.strip():
-                problem(key, "missing")
+            if not register(key, row.get(field)):
                 continue
             if key not in provenance:
                 unclassified.append(key)
-            elif provenance[key] == "inferred":
-                inferred.append(key)
-            elif provenance[key] == "mesh":
-                problem(key, "mesh_reused_as_design")
-            elif provenance[key] not in ("original", "derived"):
-                problem(key, "invalid_provenance")
-            file, sep, panel = ref.partition("#")
-            if not file.strip() or (sep and not panel.strip()):
-                problem(key, "invalid_reference")
-                continue
-            # The demo uses fictitious filenames and never reads project files.
-            sig = signature(root, file.strip(), cache) if root is not None else file.strip()
-            if not sig:
-                problem(key, "unavailable_image")
-                continue
-            keys[key] = (sig, panel.strip().casefold())
+            else:
+                label(key, provenance[key])
+            if same(key, "design.master") and provenance.get(key) in ("mesh", "inferred"):
+                problem(key, "master_provenance_conflict")
             for old in fields[:fields.index(field)]:
                 if group != "face" and same(key, group+"."+old):
                     problem(key, "repeated_panel")
@@ -127,11 +181,39 @@ def audit(data, root):
     for key in sorted(provenance.keys() - expected):
         problem(key, "unknown_provenance_slot")
 
+    if tracked and design.get("mode") == "redraw":
+        for key in ("design.master", "face.neutral", "wear.front"):
+            if same(key, "face.source"):
+                problem(key, "concept_reused_as_redraw")
+
+    angles = mapping(data.get("angles", {}))
+    required = design.get("required_angles", [])
+    if not isinstance(required, list) or not all(isinstance(x, str) and x.strip() for x in required):
+        raise ValueError("required_angles must be a list of view names")
+    if angles and not tracked:
+        problem("angles", "missing_design")
+    used = ["design.master"] + ["wear."+s for s in THREE] + ["body."+s for s in THREE]
+    for name in sorted(set(required) | set(angles)):
+        key = "angles."+name
+        if name not in angles:
+            problem(key, "missing_angle")
+            continue
+        entry = mapping(angles[name])
+        if entry.get("design_rev") != rev_id:
+            problem(key, "design_version_mismatch")
+        label(key, entry.get("origin"))
+        if register(key, entry.get("ref")):
+            if any(same(key, old) for old in used):
+                problem(key, "repeated_panel")
+            used.append(key)
+
     if views.get("face", {}).get("state") == "expressive":
         for slot in ("face.neutral", "wear.front", "wear.side", "wear.back"):
             if any(same(slot, "face."+name) for name in ("source", "target")):
                 problem(slot, "expression_reused_as_neutral")
-    return {"ready_for_review": not issues and not alternatives, "issues": issues,
+    ready = not issues and not alternatives
+    status = ("recorded" if ready else "incomplete") if tracked else "untracked"
+    return {"ready_for_review": ready, "design_status": status, "issues": issues,
             "inferred_slots": inferred, "unclassified_slots": unclassified,
             "alternatives": alternatives, "visual_review_required": True}
 
@@ -140,15 +222,20 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest", nargs="?", type=Path)
     p.add_argument("--example", action="store_true")
+    p.add_argument("--example-design", action="store_true")
     p.add_argument("--demo", action="store_true")
     opt = p.parse_args()
-    if sum((bool(opt.manifest), opt.example, opt.demo)) != 1:
-        p.error("choose --demo, --example, or a JSON file")
+    if sum((bool(opt.manifest), opt.example, opt.example_design, opt.demo)) != 1:
+        p.error("choose --demo, --example, --example-design, or a JSON file")
     try:
         if opt.example:
             out = example()
+        elif opt.example_design:
+            out = design_example()
         elif opt.demo:
-            record = example()
+            record = design_example()
+            record["views"]["hair"]["design_rev"] = "D1"
+            del record["angles"]["low"]
             for key in THREE:
                 del record["views"]["wear"][key]
             record["views"]["face"]["neutral"] = "face.png#source"
