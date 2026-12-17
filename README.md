@@ -1,8 +1,18 @@
 # Blender Anime Skills
 
-五份面向 Codex 的三渲二角色制作技能。可以从设定图开始建模，也可以单独调整已有角色的比例、骨架、衣料、发片或表情。每份技能都包含操作流程、技术参考和可离线运行的 Python 工具。
+面向 Codex 的三渲二角色制作工具。可选独立的全流程技能，也可按部位安装原有的五项技能，两个下载包分别维护。
 
-## 下载和导入
+## 独立技能 · 从原画到可动角色
+
+[`anime-turnaround-modeling`](anime-turnaround-modeling/SKILL.md) 将中性主设、全身与头部各自的三视角原画和转面参考用于角色制作。覆盖头部体积、立体发束、眼神与侧颜、衣物材质、绑骨蒙皮、表情和动作回读。附带可选的 Python 截面试样工具。
+
+[下载独立技能 1.2.0](https://github.com/StalinLoveYouForever/Blender-Anime-Modeling/releases/download/anime-turnaround-modeling-v1.2.0/anime-turnaround-modeling-1.2.0.zip) · [版本说明与校验文件](https://github.com/StalinLoveYouForever/Blender-Anime-Modeling/releases/tag/anime-turnaround-modeling-v1.2.0)
+
+解压后把完整的 `anime-turnaround-modeling` 目录放进用户主目录或项目根目录下的 `.agents/skills/`。已有同名版本时先在搜索路径外备份，保留本地修改。无需安装五项技能包。可用下列请求开始。
+
+> 请用 `$anime-turnaround-modeling` 核对主设和四组参考，结合转面调整头模与发束，按交付需要完成蒙皮和表情动作复验。
+
+## 五项技能包的下载和导入
 
 当前技能版 **skills-v1.2.0**。在仓库的 **Releases** 中按标签选择技能版，下载 `Blender-Anime-Skills-1.2.0.zip` 可一次获得五份。只需单项时下载对应名称的 ZIP。附件的 SHA-256 见同版 `SHA256SUMS.txt`。仓库首页的 **Code → Download ZIP** 是主分支源码，可能有额外的外层目录。模型工程的发布包与技能分开维护。
 
