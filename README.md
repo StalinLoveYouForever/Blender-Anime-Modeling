@@ -6,7 +6,9 @@
 
 [`anime-turnaround-modeling`](anime-turnaround-modeling/SKILL.md) 将中性主设、全身与头部各自的三视角原画和转面参考用于角色制作。覆盖头部体积、立体发束、眼神与侧颜、衣物材质、绑骨蒙皮、表情和动作回读。附带可选的 Python 截面试样工具。
 
-[下载独立技能 1.2.0](https://github.com/StalinLoveYouForever/Blender-Anime-Modeling/releases/download/anime-turnaround-modeling-v1.2.0/anime-turnaround-modeling-1.2.0.zip) · [版本说明与校验文件](https://github.com/StalinLoveYouForever/Blender-Anime-Modeling/releases/tag/anime-turnaround-modeling-v1.2.0)
+只发一张人设图时，技能会先问想生成哪些视图、是否有画风参考。可以先不生图，也可以只补指定视角。已说明的选择会直接沿用。
+
+[下载独立技能 1.2.1](https://github.com/StalinLoveYouForever/Blender-Anime-Modeling/releases/download/anime-turnaround-modeling-v1.2.1/anime-turnaround-modeling-1.2.1.zip) · [版本说明与校验文件](https://github.com/StalinLoveYouForever/Blender-Anime-Modeling/releases/tag/anime-turnaround-modeling-v1.2.1)
 
 解压后把完整的 `anime-turnaround-modeling` 目录放进用户主目录或项目根目录下的 `.agents/skills/`。已有同名版本时先在搜索路径外备份，保留本地修改。无需安装五项技能包。可用下列请求开始。
 

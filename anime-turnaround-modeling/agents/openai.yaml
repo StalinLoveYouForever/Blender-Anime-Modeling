@@ -1,4 +1,4 @@
 interface:
   display_name: "原画、角色建模与动作验证"
-  short_description: "用全身和头部的三视角原画与转面参考，完成造型、绑骨和动作复验"
-  default_prompt: "请用 $anime-turnaround-modeling 按指定画风校准中性主设，备齐两组三视角原画和两组转面，结合分件建模，并按需要完成绑骨与动作验证。"
+  short_description: "单图起步先确认生图范围与画风，再按需制作多视图、建模和绑骨"
+  default_prompt: "请用 $anime-turnaround-modeling 看这张人设图，先问我是否需要生成各方向的参考图、有没有想指定的画风，再按我的选择继续。"
