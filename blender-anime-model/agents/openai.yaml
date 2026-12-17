@@ -1,4 +1,4 @@
 interface:
   display_name: "01 生图-拆分-制作建模"
-  short_description: "合并人物和服装设定，补正式穿着三视图与分件图，对齐建模并回读"
-  default_prompt: "请用 $blender-anime-model 先重置主图表情，核对体型与衣装版本，补正式穿着三视图和分件图，对齐后建模并回读。"
+  short_description: "从角色参考到分件、灰模和原生工程，核对补图来源及实模验收证据"
+  default_prompt: "请用 $blender-anime-model 核对中性主图、穿着三视图和分件来源，按同一机位复验实际网格和导出结果。"

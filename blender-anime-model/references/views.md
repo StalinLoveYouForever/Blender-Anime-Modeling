@@ -41,3 +41,21 @@
 `face.state` 用 `neutral` 或 `expressive` 标记原神态。后者另填 `target`，可直接引用原表情图。逐项看过中性基准和穿着主图后，才把 `checks` 下对应值改为 `true`。若无法核实，保留 `false`。例外原因与替代证据放入 `alternatives`，缺图保持未通过。
 
 工具只检查已登记的版本、必填项、图片文件头与重复栏位，支持 PNG、JPEG、WebP。`ready_for_review` 只表示可进行人工复核。工具不能辨认画面内容、核实栏目位置或判断角色像不像。其它格式或不同拆分需求可直接按上表人工核对。
+
+## 证据来源和缺角
+
+同一文件有多个栏位时，按每栏的实际来源登记。`views` 仍使用上面的文件和栏位格式。可选的 `provenance` 是按完整栏位名索引的对象，例如
+
+```json
+{
+  "provenance": {
+    "face.source": "original",
+    "face.neutral": "derived",
+    "wear.back": "inferred"
+  }
+}
+```
+
+- `original` 是收到的设计依据，`derived` 是沿已知特征整理的图，`inferred` 指缺角补绘、生成或推测的部分。含推断的栏位按推断登记。工具会列出推断项和来源未标的旧记录，留给审查者核实。
+- `mesh` 表示实模型截图或渲染，放入设计栏会被指出。将它移到[实模交接记录](review.md)，在缺图处保留未决项。旧清单仍可运行。来源标签由填写者提供，脚本无法从图片内容识别来源。
+- `ready_for_review` 仅表示结构上可交给人检查。`inferred_slots` 和 `unclassified_slots` 即便不阻止检查，也不能视为原设已核实。`visual_review_required` 始终保留。

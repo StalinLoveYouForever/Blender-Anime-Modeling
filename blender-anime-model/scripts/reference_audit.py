@@ -26,7 +26,9 @@ def example():
     views["face"].update(state="expressive", target="face.png#source",
                          checks=dict.fromkeys(CHECKS, False))
     views["wear"]["face_rev"] = version["face"]
-    return dict(versions=version, views=views, alternatives={})
+    return dict(versions=version, views=views, alternatives={},
+                provenance={"face.source": "original", "face.neutral": "derived",
+                            "wear.back": "inferred"})
 
 
 def signature(root, name, cache):
@@ -61,6 +63,8 @@ def audit(data, root):
     versions = mapping(mapping(data).get("versions"))
     views = mapping(data.get("views"))
     alternatives = mapping(data.get("alternatives", {}))
+    provenance = mapping(data.get("provenance", {}))
+    expected, inferred, unclassified = set(), [], []
     issues, keys, cache = [], {}, {}
 
     def problem(key, reason):
@@ -90,10 +94,19 @@ def audit(data, root):
             problem("wear.face_rev", "neutral_version_mismatch")
         for field in fields:
             key = group+"."+field
+            expected.add(key)
             ref = row.get(field)
             if not isinstance(ref, str) or not ref.strip():
                 problem(key, "missing")
                 continue
+            if key not in provenance:
+                unclassified.append(key)
+            elif provenance[key] == "inferred":
+                inferred.append(key)
+            elif provenance[key] == "mesh":
+                problem(key, "mesh_reused_as_design")
+            elif provenance[key] not in ("original", "derived"):
+                problem(key, "invalid_provenance")
             file, sep, panel = ref.partition("#")
             if not file.strip() or (sep and not panel.strip()):
                 problem(key, "invalid_reference")
@@ -111,11 +124,15 @@ def audit(data, root):
             if group == "wear" and field in THREE and any(same(key, "body."+x) for x in THREE):
                 problem(key, "body_reused_as_dressed")
 
+    for key in sorted(provenance.keys() - expected):
+        problem(key, "unknown_provenance_slot")
+
     if views.get("face", {}).get("state") == "expressive":
         for slot in ("face.neutral", "wear.front", "wear.side", "wear.back"):
             if any(same(slot, "face."+name) for name in ("source", "target")):
                 problem(slot, "expression_reused_as_neutral")
     return {"ready_for_review": not issues and not alternatives, "issues": issues,
+            "inferred_slots": inferred, "unclassified_slots": unclassified,
             "alternatives": alternatives, "visual_review_required": True}
 
 

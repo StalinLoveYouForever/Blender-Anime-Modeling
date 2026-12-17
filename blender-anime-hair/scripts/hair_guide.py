@@ -1,4 +1,4 @@
-"""Flag depth reversals and kinks between paired hair guides. Python 3.9+."""
+"""Check paired guide depths, bends and optional outer ribbon twist. Python 3.9+."""
 import argparse
 import json
 import math
@@ -36,6 +36,46 @@ def unit(a):
     return [x/n for x in a]
 
 
+def cross(a, b):
+    return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+
+
+def section_turns(points, axes, limit):
+    """Compare consistently directed width vectors after parallel transport."""
+    if not isinstance(axes, list) or len(axes) != len(points):
+        raise ValueError("expected one section_axis per outer station")
+    if not finite(limit) or not 0 < limit <= 180:
+        raise ValueError("twist_deg must lie in (0, 180]")
+    edges = [unit(delta(q, p)) for p, q in zip(points, points[1:])]
+    tangents = [edges[0]]
+    for a, b in zip(edges, edges[1:]):
+        if dot(a, b) < -1 + 1e-8:
+            raise ValueError("section tangent undefined at a reversal")
+        tangents.append(unit([x+y for x, y in zip(a, b)]))
+    tangents.append(edges[-1])
+    flagged = []
+    for i, (t, axis) in enumerate(zip(tangents, axes)):
+        # Project off the tangent. Reversing an axis is significant, not equivalent.
+        axis = unit(vector(axis))
+        width = unit(delta(axis, [dot(axis, t)*x for x in t]))
+        if i:
+            prev = tangents[i-1]
+            den = 1 + dot(prev, t)
+            if den < 1e-8:
+                raise ValueError("ambiguous transport across opposite tangents")
+            # Shortest rotation, using R = I + [k] + [k]^2 / (1 + cos).
+            k = cross(prev, t)
+            step = cross(k, last)
+            twice = cross(k, step)
+            moved = unit([x+y+z/den for x, y, z in zip(last, step, twice)])
+            degrees = math.degrees(math.atan2(math.hypot(*cross(moved, width)),
+                                              dot(moved, width)))
+            if degrees > limit:
+                flagged.append([i, round(degrees, 4)])
+        last = width
+    return flagged
+
+
 def audit(data):
     if not isinstance(data, dict):
         raise ValueError("expected JSON object")
@@ -57,8 +97,12 @@ def audit(data):
             degrees = math.degrees(math.acos(max(-1, min(1, dot(s, r)))))
             if degrees > t:
                 turns.append([name, i, round(degrees, 4)])
-    return {"depths": depths, "reversed": [i for i, x in enumerate(depths) if x < 0],
-            "too_close": [i for i, x in enumerate(depths) if x < c], "turns": turns}
+    result = {"depths": depths, "reversed": [i for i, x in enumerate(depths) if x < 0],
+              "too_close": [i for i, x in enumerate(depths) if x < c], "turns": turns}
+    if "section_axis" in data or "twist_deg" in data:
+        result["section_turns"] = section_turns(a, data.get("section_axis"),
+                                                data.get("twist_deg"))
+    return result
 
 
 def main():

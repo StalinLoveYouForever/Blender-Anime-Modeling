@@ -1,4 +1,4 @@
 interface:
   display_name: "02 手部制作与优化"
-  short_description: "校准掌指比例、拇指骨轴和鱼际体积，逐帧检查手势切换"
-  default_prompt: "请用 $blender-anime-hands 对比展掌、指向和比耶，检查拇指、虎口和袖口之间的过渡。"
+  short_description: "校准掌指比例和拇指根，复测转腕、握持、指尖与袖口接触的中间帧"
+  default_prompt: "请用 $blender-anime-hands 检查转腕和拇指对掌，找出接近、握持、放开之间最差的过渡帧并复验。"
